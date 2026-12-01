@@ -30,7 +30,7 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 
 
-$UPDATE_MDLUSER = "update events_testattendance set status = 2, mdlattempt_id = ?, mdluser_firstname = ?, mdluser_lastname = ? where test_id = ? and mdluser_id = ? and mdlcourse_id = ? and mdlquiz_id = ?";
+$UPDATE_MDLUSER = "update events_testattendance set status = 2, mdlattempt_id = ?, mdluser_firstname = ?, mdluser_lastname = ? where test_id = ? and mdluser_id = ? and mdlcourse_id = ? and mdlquiz_id = ? and status IN (1, 2) and (mdlattempt_id = 0 OR mdlattempt_id IS NULL) order by id desc limit 1";
 
 // Get submitted parameters.
 $id = required_param('cmid', PARAM_INT); // Course module id
