@@ -147,11 +147,15 @@ $attempt = quiz_prepare_and_start_new_attempt($quizobj, $attemptnumber, $lastatt
 * When the user startattempt the quiz updating the it's status from 0 => 1
 */
 
+global $USER;
+include('spoken-config.php');
+
+
 /* where you run the query */
 $stmt = $mysqli->prepare($UPDATE_MDLUSER);
 $stmt->bind_param("issiiii", $attempt->id, $USER->firstname, $USER->lastname, $test_id, $USER->id, $cm->course, $attempt->quiz);
 $result = $stmt->execute();
-$stmt->close();
+
 
 /* Custom code ends */
 
