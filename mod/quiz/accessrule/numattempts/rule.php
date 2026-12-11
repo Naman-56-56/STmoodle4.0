@@ -70,7 +70,7 @@ class quizaccess_numattempts extends quiz_access_rule_base {
 
             $sql = "SELECT mdlattempt_id FROM events_testattendance
                     WHERE mdluser_id = ? AND mdlquiz_id = ?
-                      AND is_cancel = 1 AND mdlattempt_id > 0
+                      AND status = 6 AND mdlattempt_id > 0
                       AND (? = 0 OR test_id != ?)";
             $stmt = $mysqli->prepare($sql);
             if ($stmt) {
