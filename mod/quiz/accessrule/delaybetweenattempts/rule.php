@@ -65,7 +65,7 @@ class quizaccess_delaybetweenattempts extends quiz_access_rule_base {
         $quizid = (int)$this->quiz->id;
         $currenttestid = !empty($SESSION->test_id) ? (int)$SESSION->test_id : 0;
 
-        $sql = "SELECT id, test_id, mdlattempt_id, is_cancel
+        $sql = "SELECT id, test_id, mdlattempt_id, status
                 FROM events_testattendance
                 WHERE mdluser_id = ? AND mdlquiz_id = ? AND mdlattempt_id > 0
                   AND (? = 0 OR test_id != ?)
@@ -82,7 +82,7 @@ class quizaccess_delaybetweenattempts extends quiz_access_rule_base {
         $row = $res ? $res->fetch_assoc() : null;
         $stmt->close();
 
-        return $row && (int)$row['is_cancel'] === 1 && (int)$row['mdlattempt_id'] === (int)$lastattempt->id;
+        return $row && (int)$row['status'] === 6 && (int)$row['mdlattempt_id'] === (int)$lastattempt->id;
     }
 
     public function prevent_new_attempt($numprevattempts, $lastattempt) {

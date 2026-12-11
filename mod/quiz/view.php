@@ -30,7 +30,7 @@ require_once($CFG->dirroot.'/mod/quiz/locallib.php');
 require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->dirroot . '/course/format/lib.php');
 
-$update_attendance_sql = "update events_testattendance set status = 3, mdlgrade= ? where mdluser_id = ? and mdlcourse_id = ? and mdlquiz_id = ? and mdlattempt_id=? and status = 2 and is_cancel = 0";
+$update_attendance_sql = "update events_testattendance set status = 3, mdlgrade= ? where mdluser_id = ? and mdlcourse_id = ? and mdlquiz_id = ? and mdlattempt_id=? and status = 2";
 
 $id = optional_param('id', 0, PARAM_INT); // Course Module ID, or ...
 $q = optional_param('q',  0, PARAM_INT);  // Quiz ID.
@@ -220,7 +220,7 @@ if(!empty($viewobj->attempts)) {
         if ('finished' === $a->state) {
 
             $testidclause = !empty($SESSION->test_id) ? " and test_id = ".(int)$SESSION->test_id : "";
-            $sql = "select mdlcourse_id, mdlquiz_id, mdlattempt_id from events_testattendance where mdluser_id = ".$USER->id." and mdlcourse_id = ".$quiz->course." and mdlquiz_id = ".$quiz->id." and mdlattempt_id=".$a->id." and status = 2 and is_cancel = 0".$testidclause;
+            $sql = "select mdlcourse_id, mdlquiz_id, mdlattempt_id from events_testattendance where mdluser_id = ".$USER->id." and mdlcourse_id = ".$quiz->course." and mdlquiz_id = ".$quiz->id." and mdlattempt_id=".$a->id." and status = 2".$testidclause;
 
   
 
