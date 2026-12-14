@@ -134,7 +134,7 @@ $res = $stmt->get_result();
 $is_marked = ($res && $res->num_rows > 0);
 $stmt->close();
 
-if (!$is_marked && $cm->course != 7) {
+if (!$is_marked && $cm->course != 7 && !is_siteadmin()) {
     print_error('Your test attendance is not marked.', 'quiz', $quizobj->view_url());
 }
 
