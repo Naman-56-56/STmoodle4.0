@@ -237,14 +237,17 @@ if(!empty($viewobj->attempts)) {
             $count = $result->num_rows;
 
             if ($count) {
+                $attemptgrade = (!empty($a->sumgrades) && (float)$a->sumgrades > 0 && (float)$quiz->sumgrades >= 0.000005)
+                    ? round(((float)$a->sumgrades / (float)$quiz->sumgrades) * (float)$quiz->grade, (int)$quiz->decimalpoints)
+                    : 0;
                 /* where you run the query */
                 if (!empty($SESSION->test_id)) {
                     $stmt = $mysqli->prepare($update_attendance_sql . " and test_id = ?");
                     $testid = (int)$SESSION->test_id;
-                    $stmt->bind_param("diiiii", $viewobj->mygrade, $USER->id, $quiz->course, $quiz->id, $a->id, $testid);
+                    $stmt->bind_param("diiiii", $attemptgrade, $USER->id, $quiz->course, $quiz->id, $a->id, $testid);
                 } else {
                     $stmt = $mysqli->prepare($update_attendance_sql);
-                    $stmt->bind_param("diiii", $viewobj->mygrade, $USER->id, $quiz->course, $quiz->id, $a->id);
+                    $stmt->bind_param("diiii", $attemptgrade, $USER->id, $quiz->course, $quiz->id, $a->id);
                 }
                 $result = $stmt->execute();
             }
